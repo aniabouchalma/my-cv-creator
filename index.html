@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KittyCV · CV Studio</title>
+    <link rel="icon" href="kitty.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;600;700&family=Merriweather:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Roboto:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style id="baked-cv"></style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wordmark" dir="ltr">
+        <img src="kitty.svg" alt="" />Kitty<b>CV</b>
+      </div>
+      <small id="saved"></small>
+      <button id="themeBtn" class="btn"></button>
+      <select id="langSel">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+      <button class="btn primary" id="export" data-word="export"></button>
+    </header>
+    <div class="app" id="app" data-mode="edit">
+      <aside class="sidebar">
+        <nav id="modes">
+          <button data-tab="edit" data-word="edit"></button>
+          <button data-tab="style" data-word="design"></button>
+          <button data-tab="check">ATS <span id="count"></span></button>
+          <button data-tab="show" data-word="preview"></button>
+        </nav>
+        <div class="sidebar-scroll" id="sidebarScroll">
+          <div id="edit" class="panel">
+            <div class="line">
+              <h1 data-word="profile"></h1>
+              <button class="link" id="start" data-word="blank"></button>
+            </div>
+            <section class="block">
+              <h2 data-i18n="personal">Personal details</h2>
+              <label data-i18n="fullName">Full name</label>
+              <input id="f-name" type="text" value="Alex Morgan" />
+              <label data-i18n="jobTitle">Job title</label>
+              <input
+                id="f-title"
+                type="text"
+                value="Senior Frontend Developer"
+              />
+            </section>
+
+            <section class="block">
+              <h2 data-i18n="contact">Contact</h2>
+              <label data-i18n="email">Email</label>
+              <input
+                id="f-email"
+                inputmode="email"
+                type="text"
+                value="alex.morgan@email.com"
+              />
+              <label data-i18n="phone">Phone</label>
+              <input
+                id="f-phone"
+                inputmode="tel"
+                type="text"
+                value="+1 555 018 2245"
+              />
+              <label data-i18n="location">Location</label>
+              <input id="f-location" type="text" value="San Francisco, CA" />
+              <label data-i18n="website">Website</label>
+              <input id="f-website" type="text" value="alexmorgan.dev" />
+            </section>
+
+            <section class="block">
+              <h2 data-i18n="summary">Summary</h2>
+              <textarea id="f-summary" data-i18n-ph="summaryPh">
+Frontend developer with 8+ years of experience building fast, accessible and scalable web products. Passionate about design systems, performance and clean architecture.</textarea>
+              <p class="hint" data-i18n="syntaxHint">
+                Format: # Title · ## Subtitle · --- divider · - bullet
+              </p>
+            </section>
+
+            <section class="block">
+              <h2 data-i18n="experience">Experience</h2>
+              <div id="expList"></div>
+              <button class="btn ghost" id="addExp"></button>
+            </section>
+
+            <section class="block">
+              <h2 data-i18n="education">Education</h2>
+              <div id="eduList"></div>
+              <button class="btn ghost" id="addEdu"></button>
+            </section>
+
+            <section class="block">
+              <h2 data-i18n="skills">Skills & Languages</h2>
+              <label data-i18n="skills">Skills</label>
+              <input
+                id="f-skills"
+                type="text"
+                value="JavaScript, TypeScript, React, Vue, Node.js, CSS Architecture, Accessibility, Testing"
+              />
+              <p class="hint" data-i18n="skillsHint">Comma separated</p>
+              <label data-i18n="languages">Languages</label>
+              <input
+                id="f-langs"
+                type="text"
+                value="English (Native), Spanish (Fluent), French (Basic)"
+              />
+              <p class="hint" data-i18n="languagesHint">Comma separated</p>
+            </section>
+
+            <section class="block">
+              <h2 data-i18n="custom">Custom sections</h2>
+              <div id="customList"></div>
+              <button class="btn ghost" id="addCustom"></button>
+              <p class="hint" data-i18n="customHint">
+                Add any section (Projects, Awards, Volunteering…).
+              </p>
+            </section>
+
+            <small id="saveMobile"></small
+            ><button class="btn ghost" id="sampleBtn"></button>
+          </div>
+          <div id="style" class="panel">
+            <h1 data-word="templates"></h1>
+            <div id="presets"></div>
+            <div class="block">
+              <label data-i18n="direction"></label>
+              <div class="seg" id="dirSeg">
+                <button data-dir="ltr">LTR</button
+                ><button data-dir="rtl">RTL</button>
+              </div>
+            </div>
+            <section class="block">
+              <h2 data-i18n="design">Design</h2>
+              <label data-i18n="font">Font</label>
+              <select id="f-font"></select>
+              <div class="row-lab">
+                <span data-i18n="fontSize">Font size</span
+                ><b id="fontSizeVal">11 pt</b>
+              </div>
+              <input
+                id="f-fontsize"
+                type="range"
+                min="8"
+                max="16"
+                step="0.5"
+                value="11"
+              />
+              <div class="row-lab">
+                <span data-i18n="lineHeight">Line height</span
+                ><b id="lineHeightVal">1.50</b>
+              </div>
+              <input
+                id="f-lineheight"
+                type="range"
+                min="1.2"
+                max="1.9"
+                step="0.05"
+                value="1.5"
+              />
+              <label data-i18n="autoFit">Fit to one page</label>
+              <div class="seg" id="fitSeg">
+                <button data-fit="on" class="active" data-i18n="autoFitOn">
+                  On
+                </button>
+                <button data-fit="off" data-i18n="autoFitOff">Off</button>
+              </div>
+              <label data-i18n="themeColors">Theme colors</label>
+              <p class="theme-edit-label" id="colorThemeLabel"></p>
+              <div class="palette-dots" id="paletteDots"></div>
+              <div id="colorList"></div>
+              <button
+                class="btn ghost"
+                id="resetColorsBtn"
+                style="margin-top: 8px"
+              ></button>
+              <label data-i18n="sectionStyles">Section styles</label>
+              <div id="sectionStyleList"></div>
+            </section>
+          </div>
+          <div id="check" class="panel">
+            <h1 data-word="review"></h1>
+            <p class="note" data-word="explain"></p>
+            <section class="block">
+              <label for="job" data-word="job"></label
+              ><textarea id="job" maxlength="12000"></textarea>
+              <div id="keywords"></div>
+            </section>
+            <div id="audit"></div>
+          </div>
+        </div>
+      </aside>
+      <main class="stage">
+        <div class="toolbar" id="sidebarFooter">
+          <strong data-i18n="preview"></strong><span id="paper">A4</span>
+          <button id="minus" aria-label="−">−</button
+          ><button id="scale"></button
+          ><button id="plus" aria-label="+">+</button>
+          <button id="newWindowBtn"></button>
+        </div>
+        <div id="viewport">
+          <div id="sheet">
+            <div class="page" id="page"><div class="cv" id="cv"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <dialog id="options">
+      <div class="line">
+        <h1 data-word="export"></h1>
+        <button id="dismiss">×</button>
+      </div>
+      <button class="btn primary" id="pdfBtn"></button>
+      <button class="btn" id="printBtn"></button>
+      <button class="btn" id="docxBtn"></button>
+      <p class="note" data-word="printTip"></p>
+    </dialog>
+    <script src="zip.js"></script>
+    <script src="app.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>
